@@ -15,7 +15,7 @@
     "file_denylist": [],
     "startup": "./run.sh",
     "config": {
-        "files": "{\r\n    \"vps.config\": {\r\n        \"parser\": \"properties\",\r\n        \"find\": {\r\n            \"internalip\": \"{{server.build.default.ip}}\",\r\n            \"port\": \"{{server.build.default.port}}\",\r\n            \"memory_limit\": \"{{server.build.memory_limit}}\",\r\n            \"swap_limit\": \"{{server.build.swap}}\",\r\n            \"cpu_limit\": \"{{server.build.cpu_limit}}\",\r\n            \"disk_limit\": \"{{server.build.disk_space}}\"\r\n        }\r\n    }\r\n}",
+        "files": "{\r\n    \"vps.config\": {\r\n        \"parser\": \"properties\",\r\n        \"find\": {\r\n            \"internalip\": \"{{server.build.default.ip}}\",\r\n            \"port\": \"{{server.build.default.port}}\",\r\n            \"memory_limit\": \"{{server.build.memory}}\",\r\n            \"swap_limit\": \"{{server.build.swap}}\",\r\n            \"cpu_limit\": \"{{server.build.cpu}}\",\r\n            \"disk_limit\": \"{{server.build.disk}}\"\r\n        }\r\n    }\r\n}",
         "startup": "{\r\n    \"done\": \"Starting\"\r\n}",
         "logs": "{}",
         "stop": "exit"

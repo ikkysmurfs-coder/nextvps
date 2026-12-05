@@ -53,9 +53,13 @@ Images are built by GitHub Actions and published to `ghcr.io/ikkysmurfs-coder/ne
 | `clear`, `cls` | Clear the screen |
 | `exit` | Stop the server |
 
+## System views
+
+Typed directly in the console, `free`, `free -h`, `df`, `df -h`, `nproc`, `uptime`, `ps`, `ps aux`, `lscpu`, `uname -a`, `ip a` and `lsblk` show a compact view. Other options, pipes, scripts and SSH sessions keep the original output. Use `command <cmd>` for the original output in the console.
+
 ## Limitations
 
-PRoot is not virtualization. The resource views are adjusted for `free`, `df`, `nproc`, `uptime` and tools that read `/proc/meminfo`, `/proc/cpuinfo` or `/proc/uptime`. Other tools may still show host information. Devices such as `/dev/kvm` and `/dev/fuse` are not available.
+PRoot is not virtualization. The resource views are adjusted for `free`, `df`, `nproc`, `uptime` and tools that read `/proc/meminfo` or `/proc/cpuinfo`. Other tools may still show host information. Devices such as `/dev/kvm` and `/dev/fuse` are not available.
 
 ## Credits
 

@@ -30,7 +30,7 @@ nv_update_cpu() {
     now_time=$(date +%s)
     if [ -n "$LAST_TIME" ] && [ "$now_time" -gt "$LAST_TIME" ]; then
         capacity=$(( CORES * 100 ))
-        [ "$CPU_LIMIT" -gt 0 ] && capacity=$CPU_LIMIT
+        [ "$CPU_LIMIT" -gt 0 ] && [ "$CPU_LIMIT" -lt "$capacity" ] && capacity=$CPU_LIMIT
         awk -v delta="$(( now_usage - LAST_USAGE ))" -v seconds="$(( now_time - LAST_TIME ))" -v capacity="$capacity" '
             BEGIN { p = delta / (seconds * 10000) * 100 / capacity; if (p < 0) p = 0; if (p > 100) p = 100; printf "%.0f\n", p }
         ' > "$NV_DIR/state/cpu_percent"

@@ -78,11 +78,11 @@ nv_tunnel_status() {
 }
 
 nv_system_section() {
-    read -r seconds rest < /proc/uptime
+    seconds=$(nv_state uptime 0)
     nv_title "SYSTEM"
     nv_row OS "$(nv_os_name)"
     nv_row Arch "$(uname -m)"
-    nv_row Uptime "$(nv_duration "${seconds%.*}")"
+    nv_row Uptime "$(nv_duration "$seconds")"
     nv_row Time "$(date '+%H:%M') $(nv_state timezone UTC)"
     nv_line
 }

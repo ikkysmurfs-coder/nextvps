@@ -30,11 +30,14 @@ for arg in "$@"; do
 done
 
 limit=$(( $(nv_state disk_limit 0) * 1024 ))
-[ "$limit" -gt 0 ] || real_df "$@"
 used=$(nv_state disk_used 0)
-free=$(( limit - used ))
-[ "$free" -lt 0 ] && free=0
-percent=$(( used * 100 / limit ))
+free=0
+percent=0
+if [ "$limit" -gt 0 ]; then
+    free=$(( limit - used ))
+    [ "$free" -lt 0 ] && free=0
+    percent=$(( used * 100 / limit ))
+fi
 
 show() {
     case "$unit" in
@@ -50,10 +53,19 @@ case "$unit" in
     *) head="1K-blocks" ;;
 esac
 
+total_text=$(show "$limit")
+free_text=$(show "$free")
+percent_text="$percent%"
+if [ "$limit" -eq 0 ]; then
+    total_text="Unlimited"
+    free_text="Unlimited"
+    percent_text="-"
+fi
+
 if [ "$type" -eq 1 ]; then
     printf '%-12s %-6s %10s %10s %10s %5s %s\n' Filesystem Type "$head" Used Avail 'Use%' 'Mounted on'
-    printf '%-12s %-6s %10s %10s %10s %4s%% %s\n' nextvps proot "$(show "$limit")" "$(show "$used")" "$(show "$free")" "$percent" /
+    printf '%-12s %-6s %10s %10s %10s %5s %s\n' nextvps proot "$total_text" "$(show "$used")" "$free_text" "$percent_text" /
 else
     printf '%-12s %10s %10s %10s %5s %s\n' Filesystem "$head" Used Avail 'Use%' 'Mounted on'
-    printf '%-12s %10s %10s %10s %4s%% %s\n' nextvps "$(show "$limit")" "$(show "$used")" "$(show "$free")" "$percent" /
+    printf '%-12s %10s %10s %10s %5s %s\n' nextvps "$total_text" "$(show "$used")" "$free_text" "$percent_text" /
 fi

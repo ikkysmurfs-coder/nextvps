@@ -15,4 +15,12 @@ nv_help() {
     nv_help_row "clear, cls" "Clear screen"
     nv_help_row "exit" "Stop server"
     nv_line
+    nv_title "SYSTEM VIEWS"
+    nv_help_row "free, df" "Memory, disk"
+    nv_help_row "nproc, lscpu" "CPU"
+    nv_help_row "uptime, ps" "Load, processes"
+    nv_help_row "uname -a" "System"
+    nv_help_row "ip a, lsblk" "Network, storage"
+    nv_help_row "command <cmd>" "Original output"
+    nv_line
 }

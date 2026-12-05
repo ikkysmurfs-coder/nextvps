@@ -5,6 +5,8 @@ NV_DIR="/.nextvps"
 for part in core/colors core/log core/env core/config \
     services/ssh system/network \
     ui/format ui/layout ui/banner ui/dashboard ui/help ui/credits ui/status \
+    views/common views/free views/df views/nproc views/uptime views/ps \
+    views/lscpu views/uname views/ip views/lsblk \
     commands/history commands/backup commands/restore commands/reinstall \
     runtime/shell; do
     . "$NV_DIR/$part.sh"

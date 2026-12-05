@@ -1,10 +1,10 @@
 #!/bin/sh
 
 NV_DIR="/.nextvps"
+. "$NV_DIR/core/config.sh"
 . "$NV_DIR/ui/format.sh"
 
-read -r seconds rest < /proc/uptime
-seconds=${seconds%.*}
+seconds=$(nv_state uptime 0)
 
 case "$1" in
     -p|--pretty) echo "up $(nv_duration "$seconds")" ;;
