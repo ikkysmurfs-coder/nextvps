@@ -2,6 +2,12 @@ nv_yaml_quote() {
     printf "'%s'" "$(printf '%s' "$1" | sed "s/'/''/g")"
 }
 
+nv_install_session_shell() {
+    mkdir -p "$NV_DIR/ssh-bin"
+    printf '#!/bin/sh\nexec /bin/sh %s/session/login.sh\n' "$NV_DIR" > "$NV_DIR/ssh-bin/sh"
+    chmod 755 "$NV_DIR/ssh-bin/sh"
+}
+
 nv_start_ssh() {
     if [ "${SSH_ENABLE:-true}" != "true" ] && [ "$SSH_ENABLE" != "1" ]; then
         echo "disabled" > "$NV_DIR/state/ssh"
@@ -24,7 +30,8 @@ nv_start_ssh() {
             echo "  enable: true"
         } > /ssh_config.yml
     )
-    tail -f /dev/null | HOME=/root "$NV_DIR/bin/ssh-server" > "$NV_DIR/log/ssh.log" 2>&1 &
+    nv_install_session_shell
+    tail -f /dev/null | HOME=/root PATH="$NV_DIR/ssh-bin:$PATH" "$NV_DIR/bin/ssh-server" > "$NV_DIR/log/ssh.log" 2>&1 &
     echo "$!" > "$NV_DIR/state/ssh.pid"
     echo "enabled" > "$NV_DIR/state/ssh"
 }

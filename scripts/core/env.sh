@@ -1,4 +1,4 @@
-NV_VERSION="1.0"
+NV_VERSION="1.2"
 NV_HOSTNAME="nextvps"
 
 nv_arch() {

@@ -10,10 +10,14 @@ nv_help() {
     nv_help_row "history" "Command history"
     nv_help_row "backup" "Create backup"
     nv_help_row "restore <file>" "Restore backup"
-    nv_help_row "reinstall" "Reinstall OS"
+    [ "$NV_SESSION" = "ssh" ] || nv_help_row "reinstall" "Reinstall OS"
     nv_help_row "credits" "Show credits"
     nv_help_row "clear, cls" "Clear screen"
-    nv_help_row "exit" "Stop server"
+    if [ "$NV_SESSION" = "ssh" ]; then
+        nv_help_row "exit" "Disconnect SSH"
+    else
+        nv_help_row "exit" "Stop server"
+    fi
     nv_line
     nv_title "SYSTEM VIEWS"
     nv_help_row "free, df" "Memory, disk"

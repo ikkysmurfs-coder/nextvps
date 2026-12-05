@@ -55,7 +55,11 @@ Images are built by GitHub Actions and published to `ghcr.io/ikkysmurfs-coder/ne
 
 ## System views
 
-Typed directly in the console, `free`, `free -h`, `df`, `df -h`, `nproc`, `uptime`, `ps`, `ps aux`, `lscpu`, `uname -a`, `ip a` and `lsblk` show a compact view. Other options, pipes, scripts and SSH sessions keep the original output. Use `command <cmd>` for the original output in the console.
+Typed directly in the console, `free`, `free -h`, `df`, `df -h`, `nproc`, `uptime`, `ps`, `ps aux`, `lscpu`, `uname -a`, `ip a` and `lsblk` show a compact view. The same views work in SSH sessions. Other options, pipes and scripts keep the original output. Use `command <cmd>` for the original output.
+
+## SSH sessions
+
+Logging in over SSH shows the dashboard and opens `bash`, or `sh` on systems without it. `exit` only disconnects the session, and `reinstall` is available only in the panel console.
 
 ## Limitations
 
