@@ -1,0 +1,102 @@
+{
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2026-12-05T10:30:00+07:00",
+    "name": "NextVps",
+    "author": "nextvps@users.noreply.github.com",
+    "description": "NextVps - PRoot based VPS egg. NextVps Development, Made with Care by Iky. https://github.com/ikkysmurfs-coder/nextvps",
+    "features": null,
+    "docker_images": {
+        "NextVps": "ghcr.io/ikkysmurfs-coder/nextvps:latest",
+        "NextVps Dev": "ghcr.io/ikkysmurfs-coder/nextvps:nextvps-dev"
+    },
+    "file_denylist": [],
+    "startup": "./run.sh",
+    "config": {
+        "files": "{\r\n    \"vps.config\": {\r\n        \"parser\": \"properties\",\r\n        \"find\": {\r\n            \"internalip\": \"{{server.build.default.ip}}\",\r\n            \"port\": \"{{server.build.default.port}}\",\r\n            \"memory_limit\": \"{{server.build.memory_limit}}\",\r\n            \"swap_limit\": \"{{server.build.swap}}\",\r\n            \"cpu_limit\": \"{{server.build.cpu_limit}}\",\r\n            \"disk_limit\": \"{{server.build.disk_space}}\"\r\n        }\r\n    }\r\n}",
+        "startup": "{\r\n    \"done\": \"Starting\"\r\n}",
+        "logs": "{}",
+        "stop": "exit"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!/bin/ash\r\nmkdir -p /mnt/server\r\n",
+            "container": "alpine:3.23",
+            "entrypoint": "ash"
+        }
+    },
+    "variables": [
+        {
+            "name": "Enable SSH",
+            "description": "Start the SSH server automatically (true or false).",
+            "env_variable": "SSH_ENABLE",
+            "default_value": "true",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|in:true,false",
+            "field_type": "text"
+        },
+        {
+            "name": "SSH Port",
+            "description": "SSH port. It must match an allocation of this server.",
+            "env_variable": "SSH_PORT",
+            "default_value": "2222",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|integer|between:1,65535",
+            "field_type": "text"
+        },
+        {
+            "name": "SSH User",
+            "description": "SSH username.",
+            "env_variable": "SSH_USER",
+            "default_value": "root",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:32",
+            "field_type": "text"
+        },
+        {
+            "name": "SSH Password",
+            "description": "SSH password. SSH stays off while this is empty.",
+            "env_variable": "SSH_PASSWORD",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:128",
+            "field_type": "text"
+        },
+        {
+            "name": "Enable Cloudflare Tunnel",
+            "description": "Start a Cloudflare Tunnel automatically (true or false).",
+            "env_variable": "ENABLE_CF_TUNNEL",
+            "default_value": "false",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|in:true,false",
+            "field_type": "text"
+        },
+        {
+            "name": "Cloudflare Tunnel Token",
+            "description": "Token from the Cloudflare Zero Trust dashboard.",
+            "env_variable": "CF_TOKEN",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:500",
+            "field_type": "text"
+        },
+        {
+            "name": "Timezone",
+            "description": "Server timezone, for example Asia/Jakarta.",
+            "env_variable": "TIMEZONE",
+            "default_value": "Asia/Jakarta",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:64",
+            "field_type": "text"
+        }
+    ]
+}

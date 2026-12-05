@@ -1,22 +1,21 @@
 #!/bin/sh
-# Sleep for 2 seconds to ensure container is ready
+
 sleep 2
+cd /home/container || exit 1
 
-cd /home/container
-MODIFIED_STARTUP=$(eval echo $(echo ${STARTUP} | sed -e 's/{{/${/g' -e 's/}}/}/g'))
+INTERNAL_IP="$(ip route get 1 2>/dev/null | awk '{print $NF; exit}')"
+export INTERNAL_IP
 
-# Make internal Docker IP address available to processes.
-export INTERNAL_IP=$(ip route get 1 | awk '{print $NF;exit}')
-
-# Check if already installed
 if [ ! -e "$HOME/.installed" ]; then
     /usr/local/bin/proot \
-    --rootfs="/" \
-    -0 -w "/root" \
-    -b /dev -b /sys -b /proc \
-    --kill-on-exit \
-    /bin/sh "/install.sh" || exit 1
+        --rootfs="/" \
+        -0 -w "/root" \
+        -b /dev -b /sys -b /proc \
+        --kill-on-exit \
+        /bin/sh /nextvps/install/main.sh
+    status=$?
+    [ "$status" -eq 130 ] && exit 0
+    [ "$status" -ne 0 ] && exit 1
 fi
 
-# Run the startup helper script
-sh /helper.sh
+exec /bin/sh /nextvps/runtime/start.sh
